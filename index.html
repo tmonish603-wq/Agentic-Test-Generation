@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoGen Tests - Intelligent Test Generation</title>
+    <meta name="description" content="An agentic system that analyzes source code to automatically generate comprehensive unit and integration tests.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content">
+                <div class="badge">Agentic Test Generation</div>
+                <h1>Code to Confidence in <span class="text-gradient">Seconds</span></h1>
+                <p>
+                    Our automated test generation system intelligently parses your source code structure, 
+                    functions, and dependencies to craft rigorous unit tests, integration tests, and 
+                    edge case scenarios. Achieve complete code coverage with robust, meaningful assertions.
+                </p>
+                <div class="capabilities-grid">
+                    <div class="capability-card" data-demo="deep-analysis">
+                        <div class="icon">🔍</div>
+                        <h3>Deep Analysis</h3>
+                        <p>Intelligently maps classes, methods, and component dependencies.</p>
+                    </div>
+                    <div class="capability-card" data-demo="smart-generation">
+                        <div class="icon">⚡</div>
+                        <h3>Smart Generation</h3>
+                        <p>Produces unit, integration, and edge-case tests tailored to your setup.</p>
+                    </div>
+                    <div class="capability-card" data-demo="high-coverage">
+                        <div class="icon">🛡️</div>
+                        <h3>High Coverage</h3>
+                        <p>Delivers robust assertions focusing on maximum behavioral coverage.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Pane: Input -->
+            <section class="pane input-pane glass-panel">
+                <h2>Input Source</h2>
+                
+                <div class="form-group">
+                    <label for="problem-statement">Problem Context / Goal (Optional)</label>
+                    <input type="text" id="problem-statement" placeholder="e.g. A checkout cart that calculates taxes and applies discounts...">
+                </div>
+
+                <div class="form-group flex-grow">
+                    <div class="settings-toolbar">
+                        <div class="setting-item">
+                            <label>Framework</label>
+                            <select id="setting-framework" class="glass-select">
+                                <option value="vitest">Vitest</option>
+                                <option value="jest">Jest</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Language</label>
+                            <select id="setting-language" class="glass-select">
+                                <option value="javascript">JavaScript</option>
+                                <option value="typescript">TypeScript</option>
+                            </select>
+                        </div>
+                        <div class="setting-item inline">
+                            <label>Aggressive Mocks</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="setting-aggressive" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="editor-header">
+                        <label for="code-input">Source Code</label>
+                        <span class="language-badge">Auto-detect</span>
+                    </div>
+                    <textarea id="code-input" spellcheck="false" placeholder="Paste your un-tested class or functions here..."></textarea>
+                </div>
+
+                <div class="action-footer">
+                    <button id="generate-btn" class="primary-btn">
+                        <span class="btn-text">Generate Test Suite</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Pane: Output -->
+            <section class="pane output-pane glass-panel">
+                <div class="output-header">
+                    <h2>Generated Tests</h2>
+                    <div id="metrics-summary" class="metrics-summary hidden">
+                        <div class="metric-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <path class="circle"
+                                    stroke-dasharray="0, 100"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <text x="18" y="20.35" class="percentage">0%</text>
+                            </svg>
+                            <span class="metric-label">Coverage</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="unit-tests">Unit Tests</button>
+                    <button class="tab-btn" data-target="integration-tests">Integration</button>
+                    <button class="tab-btn" data-target="edge-cases">Edge Cases</button>
+                </div>
+
+                <div id="unit-tests" class="tab-content active">
+                    <div class="placeholder-state">
+                        <div class="icon empty-icon">☕</div>
+                        <p>Waiting for code input. Paste your code and hit generate to view unit tests.</p>
+                    </div>
+                    <div class="results-content hidden">
+                        <div class="assertion-summary">
+                            <span class="badge success">5 Tests</span>
+                            <span class="badge info">12 Assertions</span>
+                        </div>
+                        <pre><code id="unit-code-output" class="language-javascript"></code></pre>
+                    </div>
+                </div>
+
+                <div id="integration-tests" class="tab-content">
+                    <div class="placeholder-state">
+                        <div class="icon empty-icon">🧩</div>
+                        <p>Integration schemas will appear here.</p>
+                    </div>
+                    <div class="results-content hidden">
+                        <div class="assertion-summary">
+                            <span class="badge success">2 Workflows</span>
+                            <span class="badge info">End-to-End</span>
+                        </div>
+                        <pre><code id="integration-code-output" class="language-javascript"></code></pre>
+                    </div>
+                </div>
+
+                <div id="edge-cases" class="tab-content">
+                    <div class="placeholder-state">
+                        <div class="icon empty-icon">🚧</div>
+                        <p>Boundary conditions and negative tests.</p>
+                    </div>
+                    <div class="results-content hidden">
+                        <div class="assertion-summary">
+                            <span class="badge warning">4 Edge Cases</span>
+                            <span class="badge info">Null safety checked</span>
+                        </div>
+                        <pre><code id="edge-code-output" class="language-javascript"></code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
